@@ -288,6 +288,10 @@ Confirm `MorningCall_Rooster.ogg` exists under `42/media/sound`, the sound decla
 
 Verify the mod is enabled on both server and client, then search `console.txt` for `MorningCall` and `OnServerCommand` errors. The banner intentionally remains hidden when nobody is asleep.
 
+## Support
+
+If you'd like to help GSVS UK ACM make and maintain mods, you can [buy us a coffee on Patreon](https://www.patreon.com/cw/GSVS_UK_ACM/shop) or [report an issue on GitHub](https://github.com/GSVS-UK-ACM/MorningCall/issues).
+
 ## Credits
 
 Rooster audio: **Rooster Crow 02** from SFXMint's animal-call set.
