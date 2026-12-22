@@ -1,6 +1,7 @@
 [CmdletBinding()]
 param(
-    [string]$ZomboidHome = (Join-Path $env:USERPROFILE 'Zomboid')
+    [string]$ZomboidHome = (Join-Path $env:USERPROFILE 'Zomboid'),
+    [switch]$TestPackages
 )
 
 $ErrorActionPreference = 'Stop'
@@ -50,6 +51,13 @@ function Reset-ManagedDirectory {
     New-Item -ItemType Directory -Path $safePath -Force | Out-Null
 }
 
+function Sync-RepositoryMod {
+    $repoModsParent = Split-Path -Parent $repoContent
+    New-Item -ItemType Directory -Path $repoModsParent -Force | Out-Null
+    Reset-ManagedDirectory -Path $repoContent -AllowedParent $repoModsParent -ExpectedLeaf 'MorningCall'
+    Copy-Item -Path (Join-Path $sourceMod '*') -Destination $repoContent -Recurse -Force
+}
+
 if (-not (Test-Path -LiteralPath (Join-Path $sourceMod '42\mod.info'))) {
     throw "Canonical source is missing 42\mod.info: $sourceMod"
 }
@@ -58,6 +66,30 @@ if (-not (Test-Path -LiteralPath $repoWorkshopTxt)) {
 }
 if (-not (Test-Path -LiteralPath (Join-Path $repoItem 'preview.png'))) {
     throw "Workshop preview is missing: $repoItem\preview.png"
+}
+
+# Manual test archives use the canonical source and never stage an uploader
+# copy in the user's Zomboid directory.
+if ($TestPackages) {
+    $metadata = Get-Content -Raw -LiteralPath (Join-Path $sourceMod '42\mod.info')
+    if ($metadata -notmatch '(?m)^modversion=([\d.]+)\r?$') { throw 'Missing modversion in mod.info.' }
+    $version = $Matches[1]
+    if ($metadata -notmatch '(?m)^pzversion=(\d+\.\d+)\.\d+\r?$') { throw 'Missing target build in mod.info.' }
+    $build = $Matches[1]
+    $testDirectory = Join-Path $releaseDirectory 'test'
+    Sync-RepositoryMod
+    New-Item -ItemType Directory -Path $testDirectory -Force | Out-Null
+
+    $packages = foreach ($role in 'Client', 'Server') {
+        $archive = Join-Path $testDirectory "MorningCall-$version-B$build-$role.zip"
+        $guide = Join-Path $projectRoot ('distribution/' + $role.ToUpperInvariant() + '-TEST-INSTALL.txt')
+        Compress-Archive -LiteralPath $sourceMod, $guide -DestinationPath $archive -CompressionLevel Optimal -Force
+        Get-FileHash -LiteralPath $archive -Algorithm SHA256
+    }
+    $packages | ForEach-Object { "$($_.Hash)  $(Split-Path -Leaf $_.Path)" } |
+        Set-Content -LiteralPath (Join-Path $testDirectory 'SHA256SUMS.txt') -Encoding ascii
+    $packages | Select-Object Hash, Path
+    return
 }
 
 # If the game has assigned an ID in the uploader copy, preserve it in the
@@ -76,10 +108,7 @@ if (-not $repoId -and (Test-Path -LiteralPath $userWorkshopTxt)) {
 }
 
 # Refresh only the two exact MorningCall content directories.
-$repoModsParent = Join-Path $repoItem 'Contents\mods'
-New-Item -ItemType Directory -Path $repoModsParent -Force | Out-Null
-Reset-ManagedDirectory -Path $repoContent -AllowedParent $repoModsParent -ExpectedLeaf 'MorningCall'
-Copy-Item -Path (Join-Path $sourceMod '*') -Destination $repoContent -Recurse -Force
+Sync-RepositoryMod
 
 New-Item -ItemType Directory -Path $userWorkshopRoot -Force | Out-Null
 Reset-ManagedDirectory -Path $userItem -AllowedParent $userWorkshopRoot -ExpectedLeaf 'MorningCall'

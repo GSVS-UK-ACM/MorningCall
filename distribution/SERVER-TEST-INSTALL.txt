@@ -1,0 +1,11 @@
+MORNING CALL 1.0.2 | DEDICATED SERVER TEST
+
+1. Stop the test server.
+2. Extract MorningCall into the server account's Zomboid/mods folder and
+   replace the old mod files. With -cachedir, use its mods directory instead.
+3. Keep MorningCall in the server profile's Mods= list and keep the existing
+   WorkshopItems= for this manual ZIP.
+4. Relaunch the Build 42.21 server. Everyone joining should install the
+   matching client ZIP before connecting.
+5. Have each player check their Zomboid/console.txt for one [MorningCall]
+   thank-you and GitHub support link. Check the banner and 05:30 wake-up.

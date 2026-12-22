@@ -1,4 +1,4 @@
-MORNING CALL 1.0.1
+MORNING CALL 1.0.2
 
 WORKSHOP INSTALL
 1. Subscribe to Morning Call and restart Project Zomboid.

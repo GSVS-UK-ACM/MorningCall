@@ -1,5 +1,6 @@
 # Generated release archives
 release/*.zip
+release/test/
 
 # Local test and diagnostic output
 console.txt

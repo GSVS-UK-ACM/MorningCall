@@ -35,6 +35,10 @@ No save reset is required. Stop the server before replacing an installed version
 - Re-centres the banner automatically when the resolution changes.
 - Does not alter fatigue, sleep duration, player stats, or the game-speed multiplier.
 
+## Local test build
+
+Version 1.0.2 writes one thank-you to each player's `console.txt` per game session with a link to the GitHub support section. Build the client and server test ZIPs with `pwsh -File tools/Build-MorningCall.ps1 -TestPackages`. The archives go in `release/test` with install instructions.
+
 ## Compatibility
 
 | Item | Value |
@@ -209,7 +213,7 @@ It does not edit the live server INI and does not upload anything to Steam.
 
 ## Privacy and security
 
-Morning Call contains Lua, text metadata, one PNG, and one OGG sound. It contains no executable binaries, installers, analytics, telemetry, advertisements, account integration, or external network requests. Its only network traffic uses Project Zomboid's normal client/server mod-command channel for sleeping state and the morning alert.
+Morning Call contains Lua, text metadata, one PNG, and one OGG sound. It writes the GitHub support link to the player's log. It contains no executable binaries, installers, analytics, telemetry, account integration, or external network requests. Its only network traffic uses Project Zomboid's normal client/server mod-command channel for sleeping state and the morning alert.
 
 ## Runtime design
 
@@ -287,6 +291,10 @@ Confirm `MorningCall_Rooster.ogg` exists under `42/media/sound`, the sound decla
 ### The banner does not appear
 
 Verify the mod is enabled on both server and client, then search `console.txt` for `MorningCall` and `OnServerCommand` errors. The banner intentionally remains hidden when nobody is asleep.
+
+## Support
+
+If you'd like to help GSVS UK ACM make and maintain mods, you can [support us on Patreon](https://www.patreon.com/cw/GSVS_UK_ACM) or [report an issue on GitHub](https://github.com/GSVS-UK-ACM/MorningCall/issues).
 
 ## Credits
 

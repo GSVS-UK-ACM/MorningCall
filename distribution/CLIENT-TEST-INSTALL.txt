@@ -1,0 +1,10 @@
+MORNING CALL 1.0.2 | CLIENT TEST
+
+1. Close Project Zomboid.
+2. Extract MorningCall into %USERPROFILE%\Zomboid\mods and replace the old
+   MorningCall files. Use the game's custom cache path if one is configured.
+3. Launch Project Zomboid and join the Build 42.21 test server once it has
+   also installed this build.
+4. Check Zomboid\console.txt for one [MorningCall] thank-you and the GitHub
+   support link. Reconnect in the same game session and look for duplicates.
+5. Check the sleep banner and the 05:30 wake-up, message and rooster.
